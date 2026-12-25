@@ -281,14 +281,44 @@
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
     const EMPLOYEES_DATA = [
-      { id: 'LIYA', name: 'LIYA', role: 'Asisten CEO', color: 0xff2a55, hair: 0x1a1a2e, desk: [-4.2, 0, -2.6], lounge: [-5.5, 0, 4.4], greet: 'Halo CEO! Saya LIYA, siap pecah task ke tim!' },
-      { id: 'DIVA', name: 'DIVA', role: 'Prompt AI', color: 0x00d2ff, hair: 0x3e2723, desk: [-1.4, 0, -2.6], lounge: [-3.8, 0, 4.8], greet: 'Hai CEO! DIVA meracik prompt visual paling detail!' },
-      { id: 'LISA', name: 'LISA', role: 'Video Aman', color: 0x7c4dff, hair: 0x111111, desk: [1.4, 0, -2.6], lounge: [-2.0, 0, 4.3], greet: 'Siap CEO! LISA render cepat & aman monetisasi!' },
-      { id: 'SISKA', name: 'SISKA', role: 'Colorist', color: 0xff9100, hair: 0x4e342e, desk: [4.2, 0, -2.6], lounge: [2.2, 0, 4.5], greet: 'Halo CEO! SISKA poles warna video biar tajam!' },
-      { id: 'IZA', name: 'IZA', role: 'Suara', color: 0x00e676, hair: 0x263238, desk: [-4.2, 0, 0.8], lounge: [3.8, 0, 4.7], greet: 'Salam CEO! IZA siapkan narasi sesuai topik!' },
-      { id: 'SIFA', name: 'SIFA', role: 'Sync Teks', color: 0xffea00, hair: 0x37474f, desk: [-1.4, 0, 0.8], lounge: [5.3, 0, 4.1], greet: 'Hai CEO! SIFA kunci teks pas dengan suara!' },
-      { id: 'OLA', name: 'OLA', role: 'Koreksi QA', color: 0xff1744, hair: 0x1c1c1c, desk: [1.4, 0, 0.8], lounge: [-4.8, 0, 3.2], greet: 'Lapor CEO! OLA cek hak cipta & error tanpa celah!' },
-      { id: 'LA', name: 'LA', role: 'Rilis CEO', color: 0x18ffff, hair: 0x212121, desk: [4.2, 0, 0.8], lounge: [4.9, 0, 2.9], greet: 'Halo CEO! LA taruh video siap unduh di Dashboard!' }
+      { id: 'LIYA', name: 'LIYA', role: const basePayload = { topic, format, style, notes };
+
+const liyaRes  = await callAgentCloud("LIYA",  basePayload, `Job card "${topic}" siap.`);
+const divaRes  = await callAgentCloud("DIVA",  { ...basePayload, previousOutput: liyaRes.text }, `Prompt 3D ${style} untuk ${topic}.`);
+const lisaRes  = await callAgentCloud("LISA",  { ...basePayload, previousOutput: divaRes.text }, "Render video 60fps aman monetisasi.");
+const siskaRes = await callAgentCloud("SISKA", { ...basePayload, previousOutput: lisaRes.text }, "Color grading neon cyan & crimson.");
+const izaRes   = await callAgentCloud("IZA",   { ...basePayload, previousOutput: siskaRes.text }, `Narasi: ${topic}.`);
+const sifaRes  = await callAgentCloud("SIFA",  { ...basePayload, previousOutput: izaRes.text }, "Subtitle tersinkronisasi 100%.");
+
+let olaRes = await callAgentCloud("OLA", { ...basePayload, previousOutput: sifaRes.text }, "PASS - Aman hak cipta.");
+if (/revisi|revise|gagal|fail/i.test(olaRes.text)) {
+  const fixLisa = await callAgentCloud("LISA", { ...basePayload, previousOutput: lisaRes.text, revisionNote: olaRes.text }, "Revisi transisi selesai.");
+  olaRes = await callAgentCloud("OLA", { ...basePayload, previousOutput: fixLisa.text }, "PASS - Lolos setelah revisi.");
+}
+
+const laRes = await callAgentCloud("LA", { ...basePayload, previousOutput: olaRes.text }, "Siap diunduh di Dashboard CEO.");const basePayload = { topic, format, style, notes };
+
+const liyaRes  = await callAgentCloud("LIYA",  basePayload, `Job card "${topic}" siap.`);
+const divaRes  = await callAgentCloud("DIVA",  { ...basePayload, previousOutput: liyaRes.text }, `Prompt 3D ${style} untuk ${topic}.`);
+const lisaRes  = await callAgentCloud("LISA",  { ...basePayload, previousOutput: divaRes.text }, "Render video 60fps aman monetisasi.");
+const siskaRes = await callAgentCloud("SISKA", { ...basePayload, previousOutput: lisaRes.text }, "Color grading neon cyan & crimson.");
+const izaRes   = await callAgentCloud("IZA",   { ...basePayload, previousOutput: siskaRes.text }, `Narasi: ${topic}.`);
+const sifaRes  = await callAgentCloud("SIFA",  { ...basePayload, previousOutput: izaRes.text }, "Subtitle tersinkronisasi 100%.");
+
+let olaRes = await callAgentCloud("OLA", { ...basePayload, previousOutput: sifaRes.text }, "PASS - Aman hak cipta.");
+if (/revisi|revise|gagal|fail/i.test(olaRes.text)) {
+  const fixLisa = await callAgentCloud("LISA", { ...basePayload, previousOutput: lisaRes.text, revisionNote: olaRes.text }, "Revisi transisi selesai.");
+  olaRes = await callAgentCloud("OLA", { ...basePayload, previousOutput: fixLisa.text }, "PASS - Lolos setelah revisi.");
+}
+
+const laRes = await callAgentCloud("LA", { ...basePayload, previousOutput: olaRes.text }, "Siap diunduh di Dashboard CEO.");'memek kamu wkwkwwkwk},
+      { id: 'DIVA', name: 'DIVA', role: 'Prompt AI', color: 0x00d2ff, hair: 0x3e2723, desk: [-1.4, 0, -2.6], lounge: [-3.8, 0, 4.8], greet: godek 'ruem ni' },
+      { id: 'LISA', name: 'LISA', role: 'Video Aman', color: 0x7c4dff, hair: 0x111111, desk: [1.4, 0, -2.6], lounge: [-2.0, 0, 4.3], greet: apa ' mek ante ini' },
+      { id: 'SISKA', name: 'SISKA', role: 'Colorist', color: 0xff9100, hair: 0x4e342e, desk: [4.2, 0, -2.6], lounge: [2.2, 0, 4.5], greet: 'si anjing' },
+      { id: 'IZA', name: 'IZA', role: 'Suara', color: 0x00e676, hair: 0x263238, desk: [-4.2, 0, 0.8], lounge: [3.8, 0, 4.7], greet: 'ape basong' },
+      { id: 'SIFA', name: 'SIFA', role: 'Sync Teks', color: 0xffea00, hair: 0x37474f, desk: [-1.4, 0, 0.8], lounge: [5.3, 0, 4.1], greet: 'godek kamu ni' },
+      { id: 'OLA', name: 'OLA', role: 'Koreksi QA', color: 0xff1744, hair: 0x1c1c1c, desk: [1.4, 0, 0.8], lounge: [-4.8, 0, 3.2], greet: 'acong jamak' },
+      { id: 'LA', name: 'LA', role: 'Rilis CEO', color: 0x18ffff, hair: 0x212121, desk: [4.2, 0, 0.8], lounge: [4.9, 0, 2.9], greet: 'aduh bawi ini' }
     ];
 
     let voiceEnabled = true;
